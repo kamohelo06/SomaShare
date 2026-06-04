@@ -1,0 +1,92 @@
+@model TextbookFilterViewModel
+@{ ViewData["Title"] = "Textbooks"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="fas fa-book me-2 text-success"></i>Textbook Listings</h2>
+    @if (User.IsInRole("Seller") || User.IsInRole("Admin")) {
+        <a asp-action="Create" class="btn btn-soma"><i class="fas fa-plus me-2"></i>List a Book</a>
+    }
+</div>
+
+<div class="card mb-4 p-3">
+    <form method="get" asp-action="Index">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Search title, author, ISBN, course code..." />
+            </div>
+            <div class="col-md-2">
+                <select name="condition" class="form-select">
+                    <option value="">All Conditions</option>
+                    @foreach (var c in new[]{"Like New","Good","Fair","Poor"}) {
+                        <option value="@c" selected="@(Model.Condition == c)">@c</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="minPrice" value="@Model.MinPrice" class="form-control" placeholder="Min R" />
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="maxPrice" value="@Model.MaxPrice" class="form-control" placeholder="Max R" />
+            </div>
+            <div class="col-md-2">
+                <select name="sortBy" class="form-select">
+                    <option value="">Sort By</option>
+                    <option value="price_asc" selected="@(Model.SortBy=="price_asc")">Price: Low to High</option>
+                    <option value="price_desc" selected="@(Model.SortBy=="price_desc")">Price: High to Low</option>
+                    <option value="date_desc" selected="@(Model.SortBy=="date_desc")">Newest First</option>
+                    <option value="title" selected="@(Model.SortBy=="title")">Title A-Z</option>
+                </select>
+            </div>
+        </div>
+        <div class="mt-2">
+            <button type="submit" class="btn btn-soma btn-sm me-2"><i class="fas fa-search me-1"></i>Search</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Clear</a>
+            <span class="ms-3 text-muted small">@Model.TotalCount result(s) found</span>
+        </div>
+    </form>
+</div>
+
+@if (!Model.Textbooks.Any()) {
+    <div class="alert alert-info text-center py-4"><i class="fas fa-search fa-2x mb-3 d-block"></i>No textbooks found. Try a different search.</div>
+} else {
+    <div class="row g-4">
+    @foreach (var book in Model.Textbooks) {
+        <div class="col-md-4">
+            <div class="card h-100">
+                @if (book.ImageUrl != null) {
+                    <img src="@book.ImageUrl" class="card-img-top" style="height:180px;object-fit:cover;" alt="@book.Title" />
+                } else {
+                    <div class="d-flex align-items-center justify-content-center bg-light" style="height:180px;"><i class="fas fa-book fa-4x text-muted"></i></div>
+                }
+                <div class="card-body d-flex flex-column">
+                    <h6 class="fw-bold">@book.Title</h6>
+                    <p class="text-muted small mb-1"><i class="fas fa-user me-1"></i>@book.Author</p>
+                    @if (!string.IsNullOrEmpty(book.CourseCode)) {
+                        <p class="text-muted small mb-1"><i class="fas fa-graduation-cap me-1"></i>@book.CourseCode</p>
+                    }
+                    <div class="mb-2">
+                        <span class="badge bg-success">@book.Condition</span>
+                        <span class="badge bg-secondary ms-1">@book.Campus</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <span class="fw-bold text-success fs-5">R @book.Price</span>
+                        <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-soma btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+
+    @if (Model.TotalPages > 1) {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= Model.TotalPages; i++) {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-search="@Model.Search" asp-route-condition="@Model.Condition" asp-route-sortBy="@Model.SortBy">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}

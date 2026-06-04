@@ -1,0 +1,17 @@
+@model WantedAd
+@{ ViewData["Title"] = Model.Title; }
+<div class="row justify-content-center"><div class="col-md-8">
+<div class="card p-4">
+    <h3 class="fw-bold">@Model.Title</h3>
+    <p class="text-muted">Posted by <strong>@Model.User?.FullName</strong> on @Model.CreatedAt.ToString("dd MMM yyyy")</p>
+    <table class="table table-borderless">
+        <tr><th>Author</th><td>@Model.Author</td></tr>
+        <tr><th>Course Code</th><td>@Model.Course</td></tr>
+        <tr><th>ISBN</th><td>@Model.ISBN</td></tr>
+        <tr><th>Max Price</th><td class="text-success fw-bold">R @Model.MaxPrice</td></tr>
+        <tr><th>Campus</th><td>@Model.Campus</td></tr>
+        <tr><th>Description</th><td>@Model.Description</td></tr>
+    </table>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+</div></div>

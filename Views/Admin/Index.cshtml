@@ -1,0 +1,34 @@
+@model List<Textbook>
+@{ ViewData["Title"] = "Admin Dashboard"; }
+<h2 class="fw-bold mb-4"><i class="fas fa-cog me-2 text-danger"></i>Admin Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-2"><div class="card p-3 text-center"><h4 class="text-success">@ViewBag.TotalUsers</h4><small>Users</small></div></div>
+    <div class="col-6 col-md-2"><div class="card p-3 text-center"><h4 class="text-primary">@ViewBag.TotalTextbooks</h4><small>Listings</small></div></div>
+    <div class="col-6 col-md-2"><div class="card p-3 text-center"><h4 class="text-warning">@ViewBag.TotalOffers</h4><small>Offers</small></div></div>
+    <div class="col-6 col-md-2"><div class="card p-3 text-center"><h4 class="text-info">@ViewBag.TotalTransactions</h4><small>Transactions</small></div></div>
+    <div class="col-6 col-md-2"><div class="card p-3 text-center"><h4 class="text-success">@ViewBag.CompletedTransactions</h4><small>Completed</small></div></div>
+    <div class="col-6 col-md-2"><div class="card p-3 text-center"><h4 class="text-secondary">@ViewBag.TotalWantedAds</h4><small>Wanted Ads</small></div></div>
+</div>
+<div class="card p-3">
+    <div class="d-flex justify-content-between mb-3">
+        <h5 class="fw-bold">Recent Listings</h5>
+        <a asp-controller="Admin" asp-action="Users" class="btn btn-outline-primary btn-sm"><i class="fas fa-users me-1"></i>Manage Users</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark"><tr><th>Title</th><th>Seller</th><th>Price</th><th>Campus</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody>
+            @foreach (var book in Model) {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.User?.FullName</td>
+                    <td class="text-success">R @book.Price</td>
+                    <td>@book.Campus</td>
+                    <td>@book.CreatedAt.ToString("dd MMM yyyy")</td>
+                    <td><a asp-action="DeleteListing" asp-route-id="@book.Id" class="btn btn-danger btn-sm" onclick="return confirm('Delete?')"><i class="fas fa-trash"></i></a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

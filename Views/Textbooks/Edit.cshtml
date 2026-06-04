@@ -1,0 +1,38 @@
+@model Textbook
+@{ ViewData["Title"] = "Edit Textbook"; }
+
+<div class="row justify-content-center">
+<div class="col-md-8">
+<div class="card p-4">
+    <h3 class="fw-bold mb-4"><i class="fas fa-edit me-2 text-warning"></i>Edit Textbook</h3>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-8"><label class="form-label fw-bold">Title *</label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger small"></span></div>
+            <div class="col-md-4"><label class="form-label fw-bold">Course Code</label><input asp-for="CourseCode" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label fw-bold">Author</label><input asp-for="Author" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label fw-bold">ISBN</label><input asp-for="ISBN" class="form-control" /></div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Condition *</label>
+                <select asp-for="Condition" class="form-select">
+                    <option>Like New</option><option>Good</option><option>Fair</option><option>Poor</option>
+                </select>
+            </div>
+            <div class="col-md-3"><label class="form-label fw-bold">Price (R) *</label><input asp-for="Price" class="form-control" type="number" step="0.01" /></div>
+            <div class="col-md-3"><label class="form-label fw-bold">Campus *</label><input asp-for="Campus" class="form-control" /></div>
+            <div class="col-12">
+                <label class="form-label fw-bold">Update Image (optional)</label>
+                @if (Model.ImageUrl != null) { <img src="@Model.ImageUrl" class="d-block mb-2 rounded" style="height:80px;" /> }
+                <input type="file" name="imageFile" class="form-control" accept="image/*" />
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-warning px-4"><i class="fas fa-save me-2"></i>Save Changes</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

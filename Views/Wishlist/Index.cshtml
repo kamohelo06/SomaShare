@@ -1,0 +1,29 @@
+@model List<Wishlist>
+@{ ViewData["Title"] = "My Wishlist"; }
+<div class="d-flex justify-content-between mb-4">
+    <h2 class="fw-bold"><i class="fas fa-heart me-2 text-danger"></i>My Wishlist</h2>
+</div>
+@if (!Model.Any()) { <div class="alert alert-info text-center py-4"><i class="fas fa-heart fa-2x mb-3 d-block text-muted"></i>Your wishlist is empty. <a asp-controller="Textbooks" asp-action="Index">Browse textbooks</a> to add some!</div> }
+<div class="row g-4">
+@foreach (var item in Model) {
+    <div class="col-md-4">
+        <div class="card h-100">
+            @if (item.Textbook?.ImageUrl != null) {
+                <img src="@item.Textbook.ImageUrl" class="card-img-top" style="height:160px;object-fit:cover;" />
+            } else {
+                <div class="d-flex align-items-center justify-content-center bg-light" style="height:160px;"><i class="fas fa-book fa-3x text-muted"></i></div>
+            }
+            <div class="card-body">
+                <h6 class="fw-bold">@item.Textbook?.Title</h6>
+                <p class="text-muted small">@item.Textbook?.Author</p>
+                <p class="text-success fw-bold">R @item.Textbook?.Price</p>
+                <small class="text-muted d-block mb-3">Added: @item.AddedAt.ToString("dd MMM yyyy")</small>
+                <div class="d-flex gap-2">
+                    <a asp-controller="Textbooks" asp-action="Details" asp-route-id="@item.TextbookId" class="btn btn-soma btn-sm">View</a>
+                    <a asp-controller="Wishlist" asp-action="Remove" asp-route-textbookId="@item.TextbookId" class="btn btn-outline-danger btn-sm" onclick="return confirm('Remove from wishlist?')"><i class="fas fa-trash"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>

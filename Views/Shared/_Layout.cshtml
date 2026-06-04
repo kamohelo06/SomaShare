@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SomaShare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root { --soma-green: #2e7d32; --soma-gold: #f9a825; --soma-dark: #1b5e20; }
+        body { background-color: #f5f5f0; font-family:'Segoe UI',sans-serif; }
+        .navbar { background: linear-gradient(135deg,var(--soma-dark),var(--soma-green)) !important; }
+        .navbar-brand { font-weight:800; font-size:1.5rem; color:var(--soma-gold) !important; }
+        .nav-link { color:rgba(255,255,255,0.9) !important; font-weight:500; }
+        .nav-link:hover { color:var(--soma-gold) !important; }
+        .btn-soma { background:var(--soma-green); color:white; border:none; border-radius:8px; }
+        .btn-soma:hover { background:var(--soma-dark); color:white; }
+        .card { border:none; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform 0.2s; }
+        .card:hover { transform:translateY(-3px); }
+        footer { background:var(--soma-dark); color:white; margin-top:50px; padding:20px 0; }
+        .alert-success { border-left:4px solid var(--soma-green); }
+        .alert-danger { border-left:4px solid #c62828; }
+        .price-badge { background:var(--soma-green); color:white; padding:4px 10px; border-radius:20px; font-weight:bold; }
+        .trust-score { background:var(--soma-gold); color:#333; font-weight:bold; border-radius:20px; padding:3px 10px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" asp-controller="Home" asp-action="Index"><i class="fas fa-book-open me-2"></i>SomaShare</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" asp-controller="Textbooks" asp-action="Index"><i class="fas fa-book me-1"></i>Textbooks</a></li>
+        <li class="nav-item"><a class="nav-link" asp-controller="WantedAds" asp-action="Index"><i class="fas fa-bullhorn me-1"></i>Wanted Ads</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        @if (User.Identity!.IsAuthenticated)
+        {
+          <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index"><i class="fas fa-tachometer-alt me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" asp-controller="Wishlist" asp-action="Index"><i class="fas fa-heart me-1"></i>Wishlist</a></li>
+          @if (User.IsInRole("Admin")) {
+            <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index"><i class="fas fa-cog me-1"></i>Admin</a></li>
+          }
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fas fa-user me-1"></i>@User.Identity.Name</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" asp-controller="Profile" asp-action="Index"><i class="fas fa-id-card me-2"></i>My Profile</a></li>
+              <li><a class="dropdown-item" asp-controller="Profile" asp-action="ChangePassword"><i class="fas fa-key me-2"></i>Change Password</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><form asp-area="Identity" asp-page="/Account/Logout" method="post"><button type="submit" class="dropdown-item text-danger"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></form></li>
+            </ul>
+          </li>
+        }
+        else
+        {
+          <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Login"><i class="fas fa-sign-in-alt me-1"></i>Login</a></li>
+          <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Register"><i class="fas fa-user-plus me-1"></i>Register</a></li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container mt-4">
+  @if (TempData["SuccessMessage"] != null) {
+    <div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  }
+  @if (TempData["ErrorMessage"] != null) {
+    <div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  }
+  @RenderBody()
+</div>
+<footer class="text-center mt-5 py-4">
+  <p class="mb-1"><strong>SomaShare</strong> — Isincwadi sakho, intengo efanelekileyo. (Your textbook, at the right price.)</p>
+  <p class="mb-0 small text-white-50">© 2026 SomaShare | WEBB262 SS3 | TEBELLO MOKHOMONG </p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

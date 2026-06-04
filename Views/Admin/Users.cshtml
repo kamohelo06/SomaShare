@@ -1,0 +1,21 @@
+@model List<SomaAfrika.Models.ApplicationUser>
+@{ ViewData["Title"] = "Manage Users"; }
+<h2 class="fw-bold mb-4"><i class="fas fa-users me-2"></i>All Users</h2>
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark"><tr><th>Name</th><th>Email</th><th>Campus</th><th>Trust Score</th></tr></thead>
+            <tbody>
+            @foreach (var user in Model) {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@user.Campus</td>
+                    <td><span class="trust-score">⭐ @user.TrustScore</span></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+<a asp-action="Index" class="btn btn-outline-secondary mt-3"><i class="fas fa-arrow-left me-1"></i>Back to Dashboard</a>

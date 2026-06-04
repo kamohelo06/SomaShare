@@ -1,0 +1,46 @@
+@model List<Textbook>
+@{ ViewData["Title"] = "Home"; }
+
+<div class="text-center py-5 mb-4" style="background:linear-gradient(135deg,#1b5e20,#2e7d32);border-radius:16px;color:white;">
+    <h1 class="display-5 fw-bold"><i class="fas fa-book-open me-3"></i>SomaShare</h1>
+    <p class="lead mb-1">Thenga, Thengisa, Sabelana — Izincwadi zeYunivesithi</p>
+    <p class="mb-4 opacity-75">Buy, Sell, Share — University Textbooks Made Affordable</p>
+    <a asp-controller="Textbooks" asp-action="Index" class="btn btn-warning btn-lg me-2 fw-bold"><i class="fas fa-search me-2"></i>Browse Textbooks</a>
+    @if (!User.Identity!.IsAuthenticated) {
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg"><i class="fas fa-user-plus me-2"></i>Join Now</a>
+    }
+</div>
+
+<div class="row g-4 mb-4 text-center">
+    <div class="col-md-4"><div class="card p-4"><i class="fas fa-tag fa-2x text-success mb-3"></i><h5>Affordable Books</h5><p class="text-muted">Save up to 70% on textbooks</p></div></div>
+    <div class="col-md-4"><div class="card p-4"><i class="fas fa-shield-alt fa-2x text-success mb-3"></i><h5>Trusted Community</h5><p class="text-muted">Community trust scores protect you</p></div></div>
+    <div class="col-md-4"><div class="card p-4"><i class="fas fa-handshake fa-2x text-success mb-3"></i><h5>Easy Transactions</h5><p class="text-muted">Make offers, accept deals on campus</p></div></div>
+</div>
+
+<h4 class="mb-3 fw-bold"><i class="fas fa-fire text-danger me-2"></i>Recent Listings</h4>
+@if (!Model.Any()) {
+    <div class="alert alert-info">No listings yet. <a asp-area="Identity" asp-page="/Account/Register">Register</a> and be the first to list!</div>
+}
+<div class="row g-4">
+@foreach (var book in Model) {
+    <div class="col-md-4">
+        <div class="card h-100">
+            @if (book.ImageUrl != null) {
+                <img src="@book.ImageUrl" class="card-img-top" style="height:180px;object-fit:cover;border-radius:12px 12px 0 0;" alt="@book.Title" />
+            } else {
+                <div class="d-flex align-items-center justify-content-center bg-light" style="height:180px;border-radius:12px 12px 0 0;"><i class="fas fa-book fa-4x text-muted"></i></div>
+            }
+            <div class="card-body">
+                <h6 class="card-title fw-bold">@book.Title</h6>
+                <p class="text-muted small mb-1">@book.Author</p>
+                <span class="badge bg-success me-1">@book.Condition</span>
+                <span class="badge bg-secondary">@book.Campus</span>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fw-bold text-success fs-5">R @book.Price</span>
+                    <a asp-controller="Textbooks" asp-action="Details" asp-route-id="@book.Id" class="btn btn-soma btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>

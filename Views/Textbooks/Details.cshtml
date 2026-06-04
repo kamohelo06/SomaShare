@@ -1,0 +1,56 @@
+@model Textbook
+@{ ViewData["Title"] = Model.Title; }
+
+<div class="row">
+    <div class="col-md-5">
+        @if (Model.ImageUrl != null) {
+            <img src="@Model.ImageUrl" class="img-fluid rounded-3 shadow" alt="@Model.Title" />
+        } else {
+            <div class="d-flex align-items-center justify-content-center bg-light rounded-3" style="height:350px;"><i class="fas fa-book fa-6x text-muted"></i></div>
+        }
+    </div>
+    <div class="col-md-7">
+        <h2 class="fw-bold">@Model.Title</h2>
+        <p class="text-muted fs-5">by @Model.Author</p>
+        <table class="table table-borderless">
+            <tr><th>ISBN</th><td>@(Model.ISBN ?? "N/A")</td></tr>
+            <tr><th>Course Code</th><td>@(string.IsNullOrEmpty(Model.CourseCode) ? "N/A" : Model.CourseCode)</td></tr>
+            <tr><th>Condition</th><td><span class="badge bg-success fs-6">@Model.Condition</span></td></tr>
+            <tr><th>Campus</th><td>@Model.Campus</td></tr>
+            <tr><th>Seller</th><td>@Model.User?.FullName <span class="trust-score ms-2">⭐ @Model.User?.TrustScore</span></td></tr>
+            <tr><th>Listed</th><td>@Model.CreatedAt.ToString("dd MMM yyyy")</td></tr>
+        </table>
+        <h3 class="text-success fw-bold">R @Model.Price</h3>
+
+        @if (User.Identity!.IsAuthenticated) {
+            <div class="d-flex gap-2 flex-wrap mb-3">
+                <a asp-controller="Wishlist" asp-action="Add" asp-route-textbookId="@Model.Id" class="btn btn-outline-danger"><i class="fas fa-heart me-1"></i>Add to Wishlist</a>
+                @if (User.IsInRole("Buyer") || User.IsInRole("Admin")) {
+                    <button class="btn btn-soma" data-bs-toggle="collapse" data-bs-target="#offerForm"><i class="fas fa-hand-holding-usd me-1"></i>Make an Offer</button>
+                }
+                @if (User.IsInRole("Seller") || User.IsInRole("Admin")) {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning"><i class="fas fa-edit me-1"></i>Edit</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger" onclick="return confirm('Delete this listing?')"><i class="fas fa-trash me-1"></i>Delete</a>
+                }
+                <a asp-controller="Reviews" asp-action="Create" asp-route-userId="@Model.UserId" class="btn btn-outline-secondary"><i class="fas fa-star me-1"></i>Review Seller</a>
+            </div>
+            <div class="collapse" id="offerForm">
+                <div class="card p-3 mb-3">
+                    <h5>Make an Offer</h5>
+                    <form asp-controller="Offers" asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="textbookId" value="@Model.Id" />
+                        <div class="input-group">
+                            <span class="input-group-text">R</span>
+                            <input type="number" name="amount" class="form-control" placeholder="Your offer amount" step="0.01" min="1" required />
+                            <button type="submit" class="btn btn-soma">Submit Offer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        } else {
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-soma"><i class="fas fa-sign-in-alt me-2"></i>Login to Make an Offer</a>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary mt-2"><i class="fas fa-arrow-left me-1"></i>Back to Listings</a>
+    </div>
+</div>

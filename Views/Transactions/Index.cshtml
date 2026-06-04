@@ -1,0 +1,19 @@
+@model List<Transaction>
+@{ ViewData["Title"] = "Transactions"; }
+<h2 class="fw-bold mb-4"><i class="fas fa-exchange-alt me-2 text-warning"></i>My Transactions</h2>
+@if (!Model.Any()) { <div class="alert alert-info">No transactions yet.</div> }
+@foreach (var tx in Model) {
+    <div class="card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h6 class="fw-bold">@tx.Offer?.Textbook?.Title</h6>
+                <p class="mb-1 text-muted small">Buyer: @tx.Offer?.Buyer?.FullName | Amount: <strong class="text-success">R @tx.Offer?.Amount</strong></p>
+                <p class="mb-1 text-muted small">Date: @tx.CreatedAt.ToString("dd MMM yyyy") | Payment: @tx.PaymentMethod</p>
+                <span class="badge @(tx.IsCompleted ? "bg-success" : "bg-warning text-dark")">@(tx.IsCompleted ? "Completed" : "Pending")</span>
+            </div>
+            @if (!tx.IsCompleted) {
+                <a asp-action="Complete" asp-route-id="@tx.Id" class="btn btn-success btn-sm"><i class="fas fa-check me-1"></i>Mark Complete</a>
+            }
+        </div>
+    </div>
+}
